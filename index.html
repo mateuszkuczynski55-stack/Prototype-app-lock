@@ -53,4 +53,27 @@ function up(){if(!active)return;active=false;screen.classList.remove('active');l
 svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 document.getElementById('reset').addEventListener('click',()=>{points=[];paint();screen.classList.remove('success','active');status.textContent='TRACE THE GEOMETRIC SYMBOL'});
 document.getElementById('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){status.textContent='FULL SCREEN NOT AVAILABLE IN THIS BROWSER'}});
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></main></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></main><script>
+const lockAgain = document.createElement('button');
+lockAgain.textContent = 'LOCK AGAIN';
+
+lockAgain.style.cssText =
+'display:none;position:absolute;bottom:75px;left:50%;transform:translateX(-50%);z-index:20;padding:14px 22px;background:#031b18;color:#c8ffc2;border:1px solid #65ff54;border-radius:20px;font-weight:bold;';
+
+const screen = document.getElementById('screen');
+screen.appendChild(lockAgain);
+
+const observer = new MutationObserver(() => {
+  lockAgain.style.display =
+    screen.classList.contains('success') ? 'block' : 'none';
+});
+
+observer.observe(screen, {
+  attributes:true,
+  attributeFilter:['class']
+});
+
+lockAgain.onclick = () => {
+  document.getElementById('reset').click();
+};
+</script></body></html>
