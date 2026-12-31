@@ -22,8 +22,21 @@
 .active #scanner{opacity:.9;animation:scan 1.15s ease-in-out infinite}
 @keyframes scan{0%{transform:translate(-50%,-50%) scale(.55);opacity:.2}50%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
 #status{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px;border:1px solid #65ff54;border-radius:22px;background:#031b18dd;color:#c8ffc2;font-size:12px;letter-spacing:1.5px;white-space:nowrap;text-shadow:0 0 8px #65ff54;pointer-events:none}
-#reset,#full{position:absolute;top:max(12px,env(safe-area-inset-top));border:1px solid #65ff54;border-radius:18px;background:#031b18dd;color:#c8ffc2;padding:8px 12px;font-size:11px;letter-spacing:1px;z-index:3}
-#reset{right:12px}#full{left:12px}
+#reset,#full,#lockAgain{
+position:absolute;
+top:max(12px,env(safe-area-inset-top));
+border:1px solid #65ff54;
+border-radius:18px;
+background:#031b18dd;
+color:#c8ffc2;
+padding:8px 12px;
+font-size:11px;
+letter-spacing:1px;
+z-index:3;
+}
+#reset{right:12px}
+#full{left:12px}
+#lockAgain{left:50%;transform:translateX(-50%)}
 #flash{position:absolute;inset:0;background:#65ff54;opacity:0;pointer-events:none}
 #granted{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);padding:15px 22px;border:1px solid #aaff9e;background:#032414ed;color:#d9ffd4;font-weight:bold;letter-spacing:3px;font-size:clamp(16px,4vw,25px);text-align:center;opacity:0;pointer-events:none;text-shadow:0 0 12px #65ff54;box-shadow:0 0 28px #65ff5477;white-space:nowrap}
 .success #flash{animation:flash .65s ease-out}.success #granted{animation:grant .55s ease-out forwards}
